@@ -18,7 +18,8 @@ pipeline {
         }
         stage('Install Playwright Browsers') {
             steps {
-                bat 'npx playwright install --with-deps'
+                //bat 'npx playwright install --with-deps'
+                bat 'npx playwright install chromium'
             }
         }
         stage('Run E2E Tests') {

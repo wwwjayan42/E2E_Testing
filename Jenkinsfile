@@ -32,10 +32,14 @@ pipeline {
     post {
         always {
             // Archive report if you have it
-            archiveArtifacts artifacts: '**/reports/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: '/reports/**', allowEmptyArchive: true
         }
         failure {
             echo 'Build Failed - Check Console Output'
         }
+    }
+
+    success {
+        echo 'All E2E tests passed successfully!'
     }
 }

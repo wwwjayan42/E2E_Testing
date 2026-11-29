@@ -17,7 +17,7 @@ export class HomePage {
     await this.whereToInput.click();
     await this.whereToInput.fill(city);
     // Select Delhi from dropdown that appears
-    await this.page.getByText('DEL - New Delhi').first().click();
+    await this.page.getByText('BOM - Mumbai').first().click();
   }
 
   async selectDepartDate(day: string) {
@@ -44,19 +44,31 @@ export class HomePage {
     await this.page.getByRole('button', { name: 'Done' }).click();
   }
 
-  async search() {
-    const popupPromise = this.page.waitForEvent('popup');
+  // async search() {
+  //   const popupPromise = this.page.waitForEvent('popup');
+  //   await this.searchBtn.click();
+  //   const newPage = await popupPromise;
+  //   return newPage;
+  // }
+async search() {
+
+    const popupPromise = this.page.waitForEvent('popup', {
+        timeout: 5000
+    }).catch(() => null);
+
     await this.searchBtn.click();
+
     const newPage = await popupPromise;
-    return newPage;
-  }
 
-//   async search() {
-//     await this.searchBtn.click();
+    if (newPage) {
+        await newPage.waitForLoadState('domcontentloaded');
+        return newPage;
+    }
 
-//     await this.page.waitForLoadState('domcontentloaded');
+    await this.page.waitForLoadState('domcontentloaded');
 
-//     return this.page;
-// }
+    return this.page;
+}
+
 
 }

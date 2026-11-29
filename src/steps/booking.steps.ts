@@ -23,11 +23,18 @@ When('I select from {string} to {string} and dates {string} and {string}', async
 });
 
 When('I click done and search', async function () {
+
   resultsPage = await homePage.search();
-  await resultsPage.waitForLoadState('networkidle');
-  await resultsPage.locator('#contractindex_0').getByRole('button', { name: 'Select' }).click();
+
+  const selectBtn = resultsPage
+    .locator('#contractindex_0')
+    .getByRole('button', { name: 'Select' });
+
+  await selectBtn.waitFor({ state: 'visible', timeout: 15000 });
+
+  await selectBtn.click();
+
   console.log("Flight Selected!");
-  await resultsPage.waitForLoadState('networkidle');
 
 });
 
